@@ -102,6 +102,33 @@
   }
   .version { margin-top: var(--space-1); }
 
+  /* ---------- 登場アニメーション（2026-12-09 本人指示「ホーム一瞬すぎ」） ----------
+     起動表示の退場と同時に、上から順に下から 14px ふわっと入る（バネ 410ms、段ごとに 70ms 遅れ）。
+     中の「進んだ量」は入った直後に左から満ちる：進捗バー・正答率メーター（410ms）、電池のセル（280ms、セルごとに 90ms）。
+     data-intro は初回だけ付く（lib/boot.ts の useHomeIntro）。reduced-motion では移動・伸びを止めて 150ms のフェードだけ */
+  .page[data-intro="hold"] .reveal { opacity: 0; }
+  .page[data-intro="play"] .reveal {
+    animation: home-rise var(--dur-slow) var(--ease-spring-slow) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  .page[data-intro="play"] :global([data-grow]) {
+    animation: home-grow var(--dur-slow) var(--ease-spring-slow) both;
+    animation-delay: var(--grow-delay, calc(var(--i, 0) * 70ms + 160ms));
+  }
+  .page[data-intro="play"] :global([data-bcell][data-on]) {
+    transform-origin: left center;
+    animation: home-charge var(--dur-base) var(--ease-spring) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 200ms + var(--k, 0) * 90ms);
+  }
+  @keyframes home-rise { from { opacity: 0; translate: 0 14px; } }
+  @keyframes home-grow { from { clip-path: inset(0 100% 0 0 round 999px); } to { clip-path: inset(0 0 0 0 round 999px); } }
+  @keyframes home-charge { from { transform: scaleX(0); opacity: 0.3; } }
+  @media (prefers-reduced-motion: reduce) {
+    .page[data-intro="play"] .reveal { animation: home-fade 150ms var(--ease-out) both; }
+    .page[data-intro="play"] :global([data-grow]), .page[data-intro="play"] :global([data-bcell][data-on]) { animation: none; }
+    @keyframes home-fade { from { opacity: 0; } }
+  }
+
   @media (min-width: 960px) {
     .headerInner, .main, .footer { max-width: 1040px; padding-left: var(--space-8); padding-right: var(--space-8); }
     .columns { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-12); align-items: start; }

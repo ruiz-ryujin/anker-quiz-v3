@@ -10,6 +10,8 @@ import s from './Status.module.css';
 /**
  * 読込中＝起動画面の続き。index.html の起動表示・iOS 起動画像と同じ位置に、同じアイコンと名前を置く（つなぎ目で跳ばない）。
  * 1.2 秒を超えた時だけ「読み込んでいます」を足す（一瞬で終わる時にちらつかせない）。シマー・スピナーは出さない。
+ * 起動直後はこの上に index.html の #boot（充電メーター付き）が重なっていて、退場は lib/boot.ts が受け持つ。
+ * この画面が素で見えるのは「もう一度読み込む」の時だけ。
  */
 export function Loading() {
   const [slow, setSlow] = useState(false);

@@ -13,9 +13,10 @@ export function Battery({ cells, size = 'md', label, chargeFrom }: { cells: numb
           <span
             key={i}
             className={s.cell}
+            data-bcell=""
             data-on={i < cells || undefined}
             data-charge={(chargeFrom !== undefined && i >= chargeFrom && i < cells) || undefined}
-            style={chargeFrom !== undefined && i >= chargeFrom ? { animationDelay: `${360 + (i - chargeFrom) * 140}ms` } : undefined}
+            style={{ '--k': i, ...(chargeFrom !== undefined && i >= chargeFrom ? { animationDelay: `${360 + (i - chargeFrom) * 140}ms` } : null) } as React.CSSProperties}
           />
         ))}
       </span>

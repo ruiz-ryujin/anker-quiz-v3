@@ -12,6 +12,8 @@ import { Battery } from '../components/Battery.tsx';
 import { ProgressBar } from '../components/ProgressBar.tsx';
 import { Wordmark } from '../components/Wordmark.tsx';
 import { ThemeToggle } from '../components/ThemeToggle.tsx';
+import { INTRO_TIMING, useHomeIntro } from '../lib/boot.ts';
+import { useEffect } from 'react';
 import s from './Home.module.css';
 
 interface Props {
@@ -29,6 +31,12 @@ interface Props {
   onReviewField: (field: string) => void;
 }
 
+/** 前にホームで見せた分野ごとの電池のセル数（戻った時に「増えた分だけ」充電して見せる） */
+const seenCells: Record<string, number> = {};
+
+/** 登場の段（下から順に入る）。段ごとに INTRO_TIMING.step ずつ遅れる。上限 maxStep */
+const stage = (i: number) => ({ '--i': Math.min(i, INTRO_TIMING.maxStep) }) as React.CSSProperties;
+
 /**
  * ホーム（W7 の解消）。主役は「続きから」（無ければ「まずは10問」）。その下に「復習した方がいい分野」（分野別の正答率）、
  * 問題ごとの復習の入口、種類の一覧。旧「今週の学習」は 2026-12-09 本人指示で廃止。
@@ -43,10 +51,22 @@ export function Home({ data, idx, progress, now, onContinue, onQuickStart, onOpe
   const total = data.questions.length;
   const quick = Math.min(10, total);
 
+  // 登場アニメーション（2026-12-09）：起動直後の初回だけ、上から順にふわっと入る（lib/boot.ts）。
+  // 2回目以降のホームは画面遷移（View Transition）だけにして、増えた電池のセルだけ充電して見せる。
+  const intro = useHomeIntro();
+  const cellsOf = data.categories.map((c) => {
+    const qs = data.questions.filter((q) => q.category === c.id);
+    const mastered = qs.filter((q) => isMastered(progress.records[q.id])).length;
+    return { c, qs, mastered, cells: batteryCells(mastered, qs.length) };
+  });
+  useEffect(() => {
+    for (const x of cellsOf) seenCells[x.c.id] = x.cells;
+  });
+
   return (
-    <div className={s.page}>
+    <div className={s.page} data-intro={intro}>
       <header className={s.header}>
-        <div className={s.headerInner}>
+        <div className={s.headerInner + ' ' + s.reveal} style={stage(0)}>
           <Wordmark />
           <ThemeToggle />
         </div>
@@ -54,7 +74,7 @@ export function Home({ data, idx, progress, now, onContinue, onQuickStart, onOpe
 
       <main className={s.main}>
         {data.meta.sample && (
-          <p className={s.sampleNote}>
+          <p className={s.sampleNote + ' ' + s.reveal} style={stage(1)}>
             <Info aria-hidden="true" />
             <span><J text="サンプルのダミー問題で表示しています。本番の問題は店長が作成します。" /></span>
           </p>
@@ -63,7 +83,7 @@ export function Home({ data, idx, progress, now, onContinue, onQuickStart, onOpe
         <div className={s.columns}>
           <div className={s.colMain}>
             {session ? (
-              <section className={s.hero} aria-labelledby="hero-title">
+              <section className={s.hero + ' ' + s.reveal} style={stage(2)} aria-labelledby="hero-title">
                 <p className={s.heroKicker}>続きから</p>
                 <h1 id="hero-title" className={s.heroTitle}>{session.title}</h1>
                 <div className={s.heroProgress}>
@@ -75,7 +95,7 @@ export function Home({ data, idx, progress, now, onContinue, onQuickStart, onOpe
                 <Button block variant="onHero" onClick={onContinue}>続ける</Button>
               </section>
             ) : (
-              <section className={s.hero} aria-labelledby="hero-title">
+              <section className={s.hero + ' ' + s.reveal} style={stage(2)} aria-labelledby="hero-title">
                 <p className={s.heroKicker}>{progress.days.length === 0 ? 'はじめての1セット' : '今日の1セット'}</p>
                 <h1 id="hero-title" className={s.heroTitle}>
                   すべての種類から <span className="num">{quick}</span> 問
@@ -85,9 +105,11 @@ export function Home({ data, idx, progress, now, onContinue, onQuickStart, onOpe
               </section>
             )}
 
-            <ReviewAdvice advice={advice} source={historySource} onReviewField={onReviewField} />
+            <div className={s.reveal} style={stage(3)}>
+              <ReviewAdvice advice={advice} source={historySource} onReviewField={onReviewField} intro={intro} introDelay={3 * INTRO_TIMING.step + INTRO_TIMING.fillDelay} />
+            </div>
 
-            <section className={s.section} aria-labelledby="review-title">
+            <section className={s.section + ' ' + s.reveal} style={stage(4)} aria-labelledby="review-title">
               <h2 id="review-title" className={s.h2}>問題ごとの復習</h2>
               <button type="button" className={s.row} onClick={onOpenReview} disabled={reviewCount === 0}>
                 <span className={s.rowIcon} aria-hidden="true"><RotateCcw /></span>
@@ -108,17 +130,16 @@ export function Home({ data, idx, progress, now, onContinue, onQuickStart, onOpe
           </div>
 
           <section className={s.colSide} aria-labelledby="cat-title">
-            <div className={s.catHead}>
+            <div className={s.catHead + ' ' + s.reveal} style={stage(5)}>
               <h2 id="cat-title" className={s.h2}>種類から選ぶ</h2>
               <span className={s.legend}><Battery cells={2} size="sm" label="電池の例" /> 覚えた度</span>
             </div>
             <ul className={s.cats}>
-              {data.categories.map((c) => {
-                const qs = data.questions.filter((q) => q.category === c.id);
-                const mastered = qs.filter((q) => isMastered(progress.records[q.id])).length;
-                const cells = batteryCells(mastered, qs.length);
+              {cellsOf.map(({ c, qs, mastered, cells }, k) => {
+                const prev = seenCells[c.id];
+                const chargeFrom = !intro && prev !== undefined && cells > prev ? prev : undefined;
                 return (
-                  <li key={c.id}>
+                  <li key={c.id} className={s.reveal} style={stage(6 + k)}>
                     <button type="button" className={s.cat} onClick={() => onOpenCategory(c.id)} disabled={qs.length === 0}>
                       <span className={s.catText}>
                         <span className={s.catName}>{c.name}</span>
@@ -126,7 +147,7 @@ export function Home({ data, idx, progress, now, onContinue, onQuickStart, onOpe
                       </span>
                       {qs.length > 0 && (
                         <span className={s.catMeta}>
-                          <Battery cells={cells} label={`${c.name}の覚えた度 ${mastered} / ${qs.length} 問`} />
+                          <Battery cells={cells} chargeFrom={chargeFrom} label={`${c.name}の覚えた度 ${mastered} / ${qs.length} 問`} />
                           <span className={s.catCount + ' num'}>{qs.length}問</span>
                         </span>
                       )}
@@ -136,7 +157,7 @@ export function Home({ data, idx, progress, now, onContinue, onQuickStart, onOpe
                 );
               })}
             </ul>
-            <p className={s.hint}><J text="電池は、2回続けて正解した問題の割合で満ちます。" /></p>
+            <p className={s.hint + ' ' + s.reveal} style={stage(6 + cellsOf.length)}><J text="電池は、2回続けて正解した問題の割合で満ちます。" /></p>
           </section>
         </div>
       </main>

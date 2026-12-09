@@ -25,7 +25,7 @@ export function ProgressBar({ value, max, label, tone, variant = 'bar' }: { valu
   }
   return (
     <div className={s.track} data-tone={tone} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}>
-      {pct > 0 && <div className={s.fill} style={{ width: `${pct * 100}%` }} />}
+      {pct > 0 && <div className={s.fill} data-grow="" style={{ width: `${pct * 100}%` }} />}
     </div>
   );
 }

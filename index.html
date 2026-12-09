@@ -44,18 +44,44 @@
       try { var t = localStorage.getItem('tentou-drill:theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
     </script>
     <style>
-      .boot { position: fixed; inset: 0; display: grid; place-items: center; background: #fff; font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif; }
-      .boot-c { display: grid; justify-items: center; gap: 20px; transform: translateY(-4%); }
+      .boot { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #fff; font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif; }
+      .boot-c { position: relative; display: grid; justify-items: center; gap: 20px; transform: translateY(-4%); }
       .boot-i, .boot-i svg { width: 101px; height: 101px; display: block; }
       .boot-n { font-weight: 700; font-size: 24px; line-height: 1.2; margin: 0; letter-spacing: .06em; color: #0f1b2d; font-feature-settings: "palt"; }
       .boot-f { position: fixed; left: 0; right: 0; bottom: calc(6vh + env(safe-area-inset-bottom)); text-align: center; font-size: 12px; color: #4e5d70; letter-spacing: .04em; }
-      @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .boot { background: #0e1621; } html:not([data-theme="light"]) .boot-n { color: #e8eef6; } html:not([data-theme="light"]) .boot-f { color: #9fb0c4; } }
-      html[data-theme="dark"] .boot { background: #0e1621; } html[data-theme="dark"] .boot-n { color: #e8eef6; } html[data-theme="dark"] .boot-f { color: #9fb0c4; }
+      /* 充電メーター（home-animation 2026-12-09）：名前の下に絶対配置（アイコンと名前の位置は iOS 起動画像と同じまま）。
+         セル1〜3は起動直後から順に満ち、4つ目は「読み込み完了」で満ちる（src/lib/boot.ts が .is-ready を付ける）。バネ 280ms（k700 ζ0.9） */
+      .boot-m { position: absolute; top: 100%; left: 50%; translate: -50% 0; margin-top: 28px; display: flex; align-items: center; animation: boot-in 180ms cubic-bezier(.22,1,.36,1) both; }
+      .boot-mb { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; width: 44px; height: 22px; padding: 2px; border: 2px solid #7a8ba0; border-radius: 6px; box-sizing: border-box; }
+      .boot-mt { width: 3px; height: 8px; margin-left: 1px; background: #7a8ba0; border-radius: 0 2px 2px 0; }
+      .boot-mc { border-radius: 2px; background: #1262E0; transform-origin: left center; transform: scaleX(0); opacity: .3; }
+      .boot-mc:nth-child(1) { animation: boot-charge 280ms cubic-bezier(.22,1,.36,1) 120ms forwards; }
+      .boot-mc:nth-child(2) { animation: boot-charge 280ms cubic-bezier(.22,1,.36,1) 240ms forwards; }
+      .boot-mc:nth-child(3) { animation: boot-charge 280ms cubic-bezier(.22,1,.36,1) 360ms forwards; }
+      .boot.is-ready .boot-mc:nth-child(4) { animation: boot-charge 280ms cubic-bezier(.22,1,.36,1) forwards; }
+      #boot .boot-mc { animation-timing-function: linear(0, 0.006 1.2%, 0.026 3%, 0.058 4.7%, 0.098 6.5%, 0.176 9.5%, 0.482 20.1%, 0.572 23.6%, 0.651 27.2%, 0.719 30.7%, 0.776 34.3%, 0.824 37.8%, 0.863 41.4%, 0.904 46.1%, 0.934 50.8%, 0.958 56.1%, 0.976 62.1%, 0.995 76.2%, 1); }
+      .boot-s { position: absolute; top: 100%; left: 50%; translate: -50% 0; margin-top: 66px; white-space: nowrap; font-size: 14px; color: #4e5d70; animation: boot-in 180ms cubic-bezier(.22,1,.36,1) 1.2s both; }
+      /* 退場：中身は 12px 上がって消え（240ms、加速）、地は少し遅れて消える。ホームはこの間に下から順に入る */
+      .boot.is-leaving { pointer-events: none; animation: boot-out 240ms cubic-bezier(.4,0,1,1) 140ms forwards; }
+      .boot.is-leaving .boot-c, .boot.is-leaving .boot-f { animation: boot-lift 240ms cubic-bezier(.4,0,1,1) forwards; }
+      @keyframes boot-in { from { opacity: 0; } }
+      @keyframes boot-charge { to { transform: none; opacity: 1; } }
+      @keyframes boot-out { to { opacity: 0; } }
+      @keyframes boot-lift { to { translate: 0 -12px; scale: .97; opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-mc { transform: none; animation-duration: 150ms !important; animation-timing-function: linear !important; }
+        .boot-mc:nth-child(1), .boot-mc:nth-child(2), .boot-mc:nth-child(3) { animation-delay: 0ms; }
+        .boot.is-leaving .boot-c, .boot.is-leaving .boot-f { animation-name: boot-out; }
+      }
+      @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .boot { background: #0e1621; } html:not([data-theme="light"]) .boot-n { color: #e8eef6; } html:not([data-theme="light"]) .boot-f, html:not([data-theme="light"]) .boot-s { color: #9fb0c4; } html:not([data-theme="light"]) .boot-mb { border-color: #6b7d95; } html:not([data-theme="light"]) .boot-mt { background: #6b7d95; } html:not([data-theme="light"]) .boot-mc { background: #5b9bff; } }
+      html[data-theme="dark"] .boot { background: #0e1621; } html[data-theme="dark"] .boot-n { color: #e8eef6; } html[data-theme="dark"] .boot-f, html[data-theme="dark"] .boot-s { color: #9fb0c4; } html[data-theme="dark"] .boot-mb { border-color: #6b7d95; } html[data-theme="dark"] .boot-mt { background: #6b7d95; } html[data-theme="dark"] .boot-mc { background: #5b9bff; }
     </style>
   </head>
   <body>
-    <!-- 起動画面：JS が読まれるまでの間、iOS 起動画像と同じ配置（白地・青いアイコン・名前）を出す。React の描画で置き換わる -->
-    <div id="root"><div class="boot" aria-hidden="true"><div class="boot-c"><div class="boot-i"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1262E0"/><rect x="102" y="172" width="272" height="168" rx="38" fill="none" stroke="#fff" stroke-width="28"/><rect x="398" y="214" width="26" height="84" rx="10" fill="#fff"/><path d="M 176 258 L 220 300 L 302 214" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="boot-n">店頭ドリル</div></div><div class="boot-f">非公式・学習用</div></div></div>
+    <!-- 起動画面：JS が読まれるまで、iOS 起動画像と同じ配置（白地・青いアイコン・名前）を出す。
+         #root の外に置き、アプリの準備ができたら src/lib/boot.ts が「4つ目のセルを充電→退場」させてから外す（つなぎ目で作り直さない） -->
+    <div id="boot" class="boot" aria-hidden="true"><div class="boot-c"><div class="boot-i"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1262E0"/><rect x="102" y="172" width="272" height="168" rx="38" fill="none" stroke="#fff" stroke-width="28"/><rect x="398" y="214" width="26" height="84" rx="10" fill="#fff"/><path d="M 176 258 L 220 300 L 302 214" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="boot-n">店頭ドリル</div><div class="boot-m"><div class="boot-mb"><i class="boot-mc"></i><i class="boot-mc"></i><i class="boot-mc"></i><i class="boot-mc"></i></div><div class="boot-mt"></div></div><div class="boot-s">問題を読み込んでいます</div></div><div class="boot-f">非公式・学習用</div></div>
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

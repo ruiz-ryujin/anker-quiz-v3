@@ -8,6 +8,7 @@ import { historyModeFromUrl, loadSampleHistory, MAX_LOCAL_ANSWERS, pickHistory }
 import { adviseReview, ADVICE, fieldReviewQueue, fieldStats } from './lib/weakness.ts';
 import type { StudyHistory } from './lib/types.ts';
 import { navigate, type NavDir } from './lib/nav.ts';
+import { finishBoot } from './lib/boot.ts';
 import { GlossaryProvider } from './components/Glossary.tsx';
 import { Toast, type ToastMsg } from './components/Toast.tsx';
 import { Home } from './screens/Home.tsx';
@@ -27,6 +28,8 @@ export function App() {
     loadDataset().then(setLoad);
   }, []);
   useEffect(reload, [reload]);
+  // 起動表示（index.html の #boot）は、読み込みが終わってから「4つ目のセルを充電→退場」させる（lib/boot.ts）
+  useEffect(() => { if (load.status !== 'loading') finishBoot(); }, [load.status]);
 
   if (load.status === 'loading') return <Loading />;
   if (load.status === 'network-error') return <NetworkError detail={load.detail} onRetry={reload} />;

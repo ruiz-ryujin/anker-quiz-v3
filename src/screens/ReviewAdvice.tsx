@@ -2,6 +2,7 @@ import { ChartColumn, ChevronRight, CircleCheck } from 'lucide-react';
 import { ADVICE, pct, type Advice, type FieldStat } from '../lib/weakness.ts';
 import type { HistorySourceKind } from '../lib/history.ts';
 import { NoBreakWords as J } from '../components/ProductName.tsx';
+import { useCountUp } from '../lib/boot.ts';
 import s from './ReviewAdvice.module.css';
 
 /**
@@ -9,7 +10,11 @@ import s from './ReviewAdvice.module.css';
  * 3つの状態：review（低い順に最大3分野）／all-good（全分野 80% 以上）／no-data（どの分野も5問未満）。
  * 正答率の数字は赤くしない（責める色にしない）。メーターは青＝進んだ量、80% の目安線を墨で引く。
  */
-export function ReviewAdvice({ advice, source, onReviewField }: { advice: Advice; source: HistorySourceKind; onReviewField: (field: string) => void }) {
+export function ReviewAdvice({ advice, source, onReviewField, intro, introDelay = 0 }: {
+  advice: Advice; source: HistorySourceKind; onReviewField: (field: string) => void;
+  /** ホームの登場中（'hold'／'play'）は、正答率の数字を 0 から数え上げ、メーターを左から満たす */
+  intro?: 'hold' | 'play'; introDelay?: number;
+}) {
   const goal = pct(ADVICE.goodRate);
   return (
     <section className={s.section} aria-labelledby="advice-title">
@@ -29,7 +34,7 @@ export function ReviewAdvice({ advice, source, onReviewField }: { advice: Advice
                     <span className={s.name}>{f.name}</span>
                     <span className={s.sub}>直近 <span className="num">{f.attempts}</span>問中 <span className="num">{f.correct}</span>問 正解</span>
                   </span>
-                  <RateMeter stat={f} goal={goal} />
+                  <RateMeter stat={f} goal={goal} intro={intro} delay={introDelay + i * 70} />
                   <ChevronRight className={s.chev} aria-hidden="true" />
                 </button>
               </li>
@@ -75,13 +80,14 @@ export function ReviewAdvice({ advice, source, onReviewField }: { advice: Advice
   );
 }
 
-function RateMeter({ stat, goal }: { stat: FieldStat; goal: number }) {
+function RateMeter({ stat, goal, intro, delay }: { stat: FieldStat; goal: number; intro?: 'hold' | 'play'; delay: number }) {
   const v = pct(stat.rate);
+  const shown = useCountUp(v, intro, delay);
   return (
     <span className={s.rate} aria-hidden="true">
-      <span className={s.rateNum + ' num'}>{v}<small>%</small></span>
+      <span className={s.rateNum + ' num'}>{shown}<small>%</small></span>
       <span className={s.meter}>
-        {v > 0 && <span className={s.fill} style={{ width: `${v}%` }} />}
+        {v > 0 && <span className={s.fill} data-grow="" style={{ width: `${v}%`, '--grow-delay': `${delay}ms` } as React.CSSProperties} />}
         <span className={s.goal} style={{ left: `${goal}%` }} />
       </span>
     </span>
