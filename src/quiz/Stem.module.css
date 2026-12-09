@@ -1,0 +1,47 @@
+@layer components {
+  .stem { display: grid; gap: var(--space-3); }
+  .meta { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; min-height: 28px; }
+  .instruction {
+    display: inline-flex; align-items: center;
+    height: 28px; padding: 0 var(--space-3);
+    border-radius: var(--radius-chip);
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-bold);
+    font-feature-settings: "palt";
+  }
+  .field { font-size: var(--fs-small); font-weight: var(--fw-bold); color: var(--color-text-muted); }
+  .sample {
+    margin-left: auto;
+    display: inline-flex; align-items: center;
+    height: 24px; padding: 0 var(--space-2);
+    border-radius: 6px;
+    border: 1.5px dashed var(--color-line-strong);
+    color: var(--color-text-muted);
+    font-size: var(--fs-micro);
+    font-weight: var(--fw-bold);
+  }
+  .quote {
+    margin: var(--space-1) 0 0;
+    padding: var(--space-1) 0 var(--space-1) var(--space-4);
+    border-left: 3px solid var(--color-line-strong);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+  }
+  .speaker { display: block; font-size: var(--fs-small); font-weight: var(--fw-bold); color: var(--color-text-muted); line-height: 1.5; }
+  .ask {
+    font-size: var(--fs-ask);
+    line-height: var(--lh-ask);
+    font-weight: var(--fw-bold);
+    text-wrap: balance;
+    letter-spacing: 0.01em;
+  }
+  .ask:focus { outline: none; }
+  .product { display: flex; align-items: center; gap: var(--space-4); }
+  .product > span:first-child { width: 96px; }
+  @media (min-width: 720px) {
+    .ask { font-size: 1.5rem; line-height: 1.45; }
+  }
+}

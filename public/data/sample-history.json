@@ -1,0 +1,217 @@
+{
+ "schema": 1,
+ "sample": true,
+ "note": "サンプル表示用のダミー学習履歴（実在の人の記録ではない）。本番は端末に記録された回答を使う。",
+ "answers": [
+  {
+   "qid": "sample-single-1",
+   "field": "charger",
+   "verdict": "wrong",
+   "at": "2026-12-01T18:00:00+09:00"
+  },
+  {
+   "qid": "sample-single-3",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-01T18:07:00+09:00"
+  },
+  {
+   "qid": "sample-photo-1",
+   "field": "charger",
+   "verdict": "wrong",
+   "at": "2026-12-01T18:14:00+09:00"
+  },
+  {
+   "qid": "sample-photo-2",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-01T18:21:00+09:00"
+  },
+  {
+   "qid": "sample-multi-2",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-01T18:28:00+09:00"
+  },
+  {
+   "qid": "sample-order-1",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-01T18:35:00+09:00"
+  },
+  {
+   "qid": "sample-order-2",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-02T18:42:00+09:00"
+  },
+  {
+   "qid": "sample-single-1",
+   "field": "charger",
+   "verdict": "wrong",
+   "at": "2026-12-02T18:49:00+09:00"
+  },
+  {
+   "qid": "sample-single-3",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-02T18:56:00+09:00"
+  },
+  {
+   "qid": "sample-photo-1",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-02T19:03:00+09:00"
+  },
+  {
+   "qid": "sample-photo-2",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-02T19:10:00+09:00"
+  },
+  {
+   "qid": "sample-multi-2",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-02T19:17:00+09:00"
+  },
+  {
+   "qid": "sample-order-1",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-03T19:24:00+09:00"
+  },
+  {
+   "qid": "sample-order-2",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-03T19:31:00+09:00"
+  },
+  {
+   "qid": "sample-single-1",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-03T19:38:00+09:00"
+  },
+  {
+   "qid": "sample-single-3",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-03T19:45:00+09:00"
+  },
+  {
+   "qid": "sample-photo-1",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-03T19:52:00+09:00"
+  },
+  {
+   "qid": "sample-photo-2",
+   "field": "charger",
+   "verdict": "wrong",
+   "at": "2026-12-03T19:59:00+09:00"
+  },
+  {
+   "qid": "sample-multi-2",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-04T20:06:00+09:00"
+  },
+  {
+   "qid": "sample-order-1",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-04T20:13:00+09:00"
+  },
+  {
+   "qid": "sample-order-2",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-04T20:20:00+09:00"
+  },
+  {
+   "qid": "sample-single-1",
+   "field": "charger",
+   "verdict": "correct",
+   "at": "2026-12-04T20:27:00+09:00"
+  },
+  {
+   "qid": "sample-single-2",
+   "field": "battery",
+   "verdict": "wrong",
+   "at": "2026-12-02T18:00:00+09:00"
+  },
+  {
+   "qid": "sample-single-2",
+   "field": "battery",
+   "verdict": "correct",
+   "at": "2026-12-02T18:07:00+09:00"
+  },
+  {
+   "qid": "sample-single-2",
+   "field": "battery",
+   "verdict": "wrong",
+   "at": "2026-12-02T18:14:00+09:00"
+  },
+  {
+   "qid": "sample-single-2",
+   "field": "battery",
+   "verdict": "wrong",
+   "at": "2026-12-02T18:21:00+09:00"
+  },
+  {
+   "qid": "sample-single-2",
+   "field": "battery",
+   "verdict": "correct",
+   "at": "2026-12-02T18:28:00+09:00"
+  },
+  {
+   "qid": "sample-single-2",
+   "field": "battery",
+   "verdict": "wrong",
+   "at": "2026-12-02T18:35:00+09:00"
+  },
+  {
+   "qid": "sample-multi-1",
+   "field": "audio",
+   "verdict": "partial",
+   "at": "2026-12-03T18:00:00+09:00"
+  },
+  {
+   "qid": "sample-multi-1",
+   "field": "audio",
+   "verdict": "wrong",
+   "at": "2026-12-03T18:07:00+09:00"
+  },
+  {
+   "qid": "sample-multi-1",
+   "field": "audio",
+   "verdict": "correct",
+   "at": "2026-12-03T18:14:00+09:00"
+  },
+  {
+   "qid": "sample-multi-1",
+   "field": "audio",
+   "verdict": "correct",
+   "at": "2026-12-03T18:21:00+09:00"
+  },
+  {
+   "qid": "sample-multi-1",
+   "field": "audio",
+   "verdict": "wrong",
+   "at": "2026-12-03T18:28:00+09:00"
+  },
+  {
+   "qid": "sample-multi-1",
+   "field": "audio",
+   "verdict": "correct",
+   "at": "2026-12-03T18:35:00+09:00"
+  },
+  {
+   "qid": "sample-multi-1",
+   "field": "audio",
+   "verdict": "correct",
+   "at": "2026-12-04T18:42:00+09:00"
+  }
+ ]
+}

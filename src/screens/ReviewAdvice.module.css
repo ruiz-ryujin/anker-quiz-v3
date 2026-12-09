@@ -1,0 +1,75 @@
+@layer components {
+  .section { display: grid; gap: var(--space-2); }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+  .h2 { font-size: var(--fs-body); font-weight: var(--fw-bold); line-height: 1.5; }
+  /* 点線＝「本物ではない／まだ無い」（設定の注記・サンプル注記と同じ記号） */
+  .sampleTag {
+    flex: none;
+    padding: 1px var(--space-2);
+    border: 1.5px dashed var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-micro); font-weight: var(--fw-bold);
+    color: var(--color-text-muted);
+  }
+
+  .list { display: grid; gap: var(--space-2); }
+  .row {
+    display: flex; align-items: center; gap: var(--space-3);
+    width: 100%; min-height: 72px;
+    padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4);
+    margin-bottom: var(--lip);
+    border: var(--border) solid var(--color-line);
+    border-radius: var(--radius-tile);
+    background: var(--color-bg-raised);
+    box-shadow: 0 var(--lip) 0 var(--color-line);
+    text-align: left;
+    transition: transform var(--dur-fast) var(--ease-spring-fast), box-shadow var(--dur-fast) var(--ease-spring-fast), background-color var(--dur-fade) var(--ease-out);
+    touch-action: manipulation;
+  }
+  .row:active { transform: translateY(var(--lip)); box-shadow: 0 0 0 var(--color-line); transition-duration: 0ms; }
+  @media (hover: hover) { .row:hover { background: var(--color-bg-sunken); } }
+  .text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .name { font-size: var(--fs-choice); font-weight: var(--fw-bold); line-height: 1.4; font-feature-settings: "palt"; }
+  .sub { font-size: var(--fs-small); color: var(--color-text-muted); line-height: 1.5; }
+  .chev { flex: none; width: 20px; height: 20px; color: var(--color-text-muted); }
+
+  /* 正答率：数字（Figtree 800）＋細いメーター（青＝進んだ量、墨の縦線＝目安 80%） */
+  .rate { flex: none; width: 76px; display: grid; justify-items: end; gap: 6px; }
+  .rateNum { font-size: 1.375rem; line-height: 1; font-weight: var(--fw-num); letter-spacing: -0.01em; }
+  .rateNum small { font-size: var(--fs-small); font-weight: var(--fw-bold); margin-left: 1px; color: var(--color-text-muted); }
+  .meter { position: relative; width: 100%; height: 8px; border-radius: var(--radius-pill); background: var(--color-bg-sunken); box-shadow: inset 0 0 0 1px var(--color-line); }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; min-width: 8px; border-radius: var(--radius-pill); background: var(--color-primary); }
+  .goal { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--color-text); }
+
+  .hint { font-size: var(--fs-micro); color: var(--color-text-muted); line-height: 1.6; text-wrap: pretty; }
+  .chunk { display: inline-block; }
+
+  .good, .empty {
+    display: flex; gap: var(--space-3); align-items: flex-start;
+    padding: var(--space-4);
+    border-radius: var(--radius-tile);
+  }
+  .good { background: var(--color-go-wash); }
+  .empty { border: 1.5px dashed var(--color-line-strong); }
+  .goodIcon, .emptyIcon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; }
+  .goodIcon { background: var(--color-bg-raised); color: var(--color-go-text); }
+  .emptyIcon { background: var(--color-bg-sunken); color: var(--color-text-muted); }
+  .goodIcon svg, .emptyIcon svg { width: 22px; height: 22px; }
+  .boxText { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .boxTitle { font-weight: var(--fw-bold); line-height: 1.5; font-feature-settings: "palt"; }
+  .good .boxTitle { color: var(--color-go-text); }
+  .boxSub { font-size: var(--fs-small); line-height: 1.7; color: var(--color-text); text-wrap: pretty; }
+  .empty .boxSub { color: var(--color-text-muted); }
+  .empty .boxSub b { color: var(--color-text); }
+
+  .quiet {
+    justify-self: start;
+    display: inline-flex; align-items: center; gap: 2px;
+    min-height: 44px; padding: 0 var(--space-1);
+    font-size: var(--fs-small); font-weight: var(--fw-bold);
+    color: var(--color-primary-text);
+    border-radius: var(--radius-control);
+  }
+  .quiet svg { width: 16px; height: 16px; }
+  @media (hover: hover) { .quiet:hover { text-decoration: underline; text-underline-offset: 3px; } }
+}

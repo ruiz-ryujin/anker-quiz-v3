@@ -1,0 +1,145 @@
+@layer components {
+  .sheet {
+    --tone: var(--color-go);
+    --tone-text: var(--color-go-text);
+    --tone-wash: var(--color-go-wash);
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 20;
+    background: var(--tone-wash);
+    border-top: var(--border) solid color-mix(in srgb, var(--tone) 35%, transparent);
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    box-shadow: var(--shadow-sheet);
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: sheet-in var(--dur-base) var(--ease-spring) both;
+  }
+  .sheet[data-tone="stop"] {
+    --tone: var(--color-stop);
+    --tone-text: var(--color-stop-text);
+    --tone-wash: var(--color-stop-wash);
+  }
+  .inner {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: var(--space-3) var(--space-4) var(--space-3);
+    display: grid;
+    gap: var(--space-2);
+  }
+  .head { display: flex; align-items: center; gap: var(--space-3); }
+  .mark {
+    flex: none; display: grid; place-items: center;
+    width: 32px; height: 32px;
+    border-radius: var(--radius-pill);
+    background: var(--tone);
+    color: var(--color-on-go);
+    animation: mark-pop var(--dur-pop) var(--ease-pop) 80ms both;
+  }
+  .sheet[data-tone="stop"] .mark { animation: mark-fade var(--dur-fade) var(--ease-out) 80ms both; }
+  .mark svg { width: 18px; height: 18px; }
+  .title {
+    flex: 1;
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--space-3);
+    font-size: 1.375rem;
+    line-height: 1.25;
+    font-weight: var(--fw-bold);
+    color: var(--tone-text);
+    font-feature-settings: "palt";
+  }
+  .title:focus { outline: none; }
+  .title:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .score { font-size: var(--fs-small); font-weight: var(--fw-bold); }
+  .mark2 {
+    flex: none;
+    display: inline-flex; align-items: center; gap: var(--space-1);
+    min-height: 44px; padding: 0 var(--space-3);
+    margin-right: calc(var(--space-2) * -1);
+    border-radius: var(--radius-control);
+    font-size: var(--fs-small); font-weight: var(--fw-bold);
+    color: var(--color-text);
+  }
+  .mark2 svg { width: 20px; height: 20px; }
+  .mark2[aria-pressed="true"] svg { color: var(--color-primary-text); fill: var(--color-primary); }
+  .mark2:active { background: rgb(0 0 0 / 0.05); }
+
+  .scrollWrap { position: relative; min-height: 0; }
+  .scroll {
+    display: grid; gap: var(--space-2);
+    max-height: 30vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: var(--space-3); /* 「続きを読む」の当たり判定（::after の上下 12px）が溢れてスクロール扱いにならないように */
+    overscroll-behavior: contain;
+    border-radius: 4px;
+  }
+  .sheet[data-open] .scroll { max-height: min(50vh, 520px); }
+  .scroll:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  /* 中がまだ続く時だけ下端を洗いの色へ溶かす（S4） */
+  .scrollWrap[data-fade]::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 32px;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--tone-wash) 0%, transparent), var(--tone-wash));
+    pointer-events: none;
+  }
+
+  .answer { display: grid; gap: 2px; }
+  .answerLabel { font-size: var(--fs-small); font-weight: var(--fw-bold); color: var(--tone-text); margin-right: var(--space-2); }
+  .answerText { font-size: var(--fs-choice); font-weight: var(--fw-bold); line-height: 1.5; }
+  .answerProduct { display: flex; align-items: center; gap: var(--space-3); }
+  .answerInline { display: grid; gap: 0; min-width: 0; }
+  .answerList { display: grid; gap: var(--space-1); }
+  .answerList li { display: flex; align-items: flex-start; gap: var(--space-2); font-weight: var(--fw-bold); line-height: 1.5; }
+  .n {
+    flex: none; display: grid; place-items: center;
+    width: 22px; height: 22px; margin-top: 2px;
+    border-radius: var(--radius-pill);
+    background: var(--color-go); color: var(--color-on-go);
+    font-size: var(--fs-micro);
+  }
+  .n svg { width: 14px; height: 14px; }
+
+  .summary { font-size: var(--fs-body); font-weight: var(--fw-regular); line-height: 1.65; text-wrap: pretty; }
+  .more { display: grid; gap: var(--space-3); }
+  .body { font-size: var(--fs-body); line-height: var(--lh-body); text-wrap: pretty; }
+  .exProduct { display: flex; align-items: center; gap: var(--space-3); }
+  /* 要約の文末に続く小さな文字ボタン（行を増やさない）。当たり判定は ::after で上下に広げて 44px */
+  .expand {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 2px;
+    font-size: var(--fs-small); font-weight: var(--fw-bold);
+    color: var(--color-text);
+    text-decoration: underline; text-underline-offset: 0.25em;
+    white-space: nowrap;
+    border-radius: 4px;
+  }
+  .expand::after { content: ""; position: absolute; inset: -12px -8px; }
+  .expand svg { width: 16px; height: 16px; }
+  .next { margin-top: var(--space-1); }
+
+  @keyframes sheet-in { from { transform: translateY(100%); } }
+  @keyframes mark-pop { from { transform: scale(0.5); opacity: 0; } 30% { opacity: 1; } }
+  @keyframes mark-fade { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .sheet { animation: fade-in 150ms var(--ease-out) both; }
+    .mark { animation: none; }
+    @keyframes fade-in { from { opacity: 0; } }
+  }
+  @media (min-width: 720px) {
+    .sheet { border-radius: 0; }
+    .sheet[data-open] .scroll { max-height: min(42vh, 440px); }
+    .inner { padding: var(--space-4) var(--space-4) var(--space-6); }
+  }
+  /* 4周目 P2：PC で比較カードを開いた時は「左＝正解・解説／右＝比較カード」の2列にして、シートを低く保つ（写真タイルを隠しすぎない） */
+  @media (min-width: 1024px) {
+    .sheet[data-wide] .inner { max-width: 960px; }
+    .sheet[data-wide] .scroll {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: var(--space-6);
+      align-content: start;
+      max-height: min(40vh, 340px);
+    }
+    .sheet[data-wide] .scroll > :not(.more), .sheet[data-wide] .more > :not(.compareSlot) { grid-column: 1; }
+    .sheet[data-wide] .more { display: contents; }
+    .sheet[data-wide] .compareSlot { grid-column: 2; grid-row: 1 / span 6; align-self: start; }
+  }
+}

@@ -1,0 +1,93 @@
+@layer components {
+  .wrap { display: grid; gap: var(--space-2); }
+  .answerHead, .bankHead { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
+  .bankHead { margin-top: var(--space-4); }
+  .label { font-size: var(--fs-small); font-weight: var(--fw-bold); color: var(--color-text-muted); }
+  .count { font-size: var(--fs-small); font-weight: var(--fw-bold); color: var(--color-text-muted); }
+  .reset {
+    min-height: 44px; padding: 0 var(--space-3);
+    margin-right: calc(var(--space-3) * -1);
+    border-radius: var(--radius-control);
+    font-size: var(--fs-small); font-weight: var(--fw-bold);
+    color: var(--color-text);
+    text-decoration: underline; text-underline-offset: 0.25em;
+  }
+  .answer, .bank { display: grid; gap: var(--space-2); }
+  .row { display: block; }
+
+  /* 空きの枠：点線。番号だけ */
+  .slot {
+    display: flex; align-items: center; gap: var(--space-3);
+    min-height: 56px;
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: var(--lip);
+    border: var(--border) dashed var(--color-line);
+    border-radius: var(--radius-tile);
+  }
+  .slot .pos { color: var(--color-text-muted); border-color: var(--color-line); background: transparent; }
+
+  .item {
+    --edge: var(--color-line);
+    --lip-color: var(--color-line);
+    --wash: var(--color-bg-raised);
+    display: flex; align-items: center; gap: var(--space-3);
+    width: 100%;
+    min-height: 56px;
+    padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+    margin-bottom: var(--lip);
+    border: var(--border) solid var(--edge);
+    border-radius: var(--radius-tile);
+    background: var(--wash);
+    box-shadow: 0 var(--lip) 0 var(--lip-color);
+    color: var(--color-text);
+    font-size: var(--fs-choice);
+    line-height: 1.5;
+    text-align: left;
+    transition:
+      box-shadow var(--dur-fast) var(--ease-spring-fast),
+      border-color var(--dur-fade) var(--ease-out),
+      background-color var(--dur-fade) var(--ease-out);
+    touch-action: manipulation;
+    user-select: none; -webkit-user-select: none;
+    will-change: transform;
+  }
+  .item:active:not([aria-disabled]) { translate: 0 var(--lip); box-shadow: 0 0 0 var(--lip-color); transition-duration: 0ms; }
+  .item[data-state="bank"] { padding-left: var(--space-4); }
+  .item[data-state="placed"] {
+    --edge: var(--color-primary-strong);
+    --lip-color: var(--color-primary-strong);
+    --wash: var(--color-primary-wash);
+  }
+  .item[data-state="placed"] .pos { background: var(--color-primary); border-color: var(--color-primary-strong); color: var(--color-on-primary); }
+  .item[data-state="correct"] { --edge: var(--color-go); --lip-color: var(--color-go); --wash: var(--color-go-wash); cursor: default; }
+  .item[data-state="correct"] .pos { background: var(--color-go); border-color: var(--color-go); color: var(--color-on-go); animation: badge-pop var(--dur-pop) var(--ease-pop) both; }
+  .item[data-state="wrong"] { --edge: var(--color-stop); --lip-color: var(--color-stop); --wash: var(--color-stop-wash); cursor: default; }
+  .item[data-state="wrong"] .pos { background: var(--color-stop); border-color: var(--color-stop); color: var(--color-on-stop); }
+
+  .pos {
+    flex: none; display: grid; place-items: center;
+    width: 32px; height: 32px;
+    border-radius: var(--radius-pill);
+    border: var(--border) solid var(--color-line);
+    font-size: var(--fs-small); font-weight: var(--fw-bold);
+    color: var(--color-text-muted);
+  }
+  .pos svg { width: 18px; height: 18px; }
+  .text { min-width: 0; flex: 1; display: grid; gap: 2px; }
+  .fix { font-size: var(--fs-small); font-weight: var(--fw-bold); color: var(--color-stop-text); }
+
+  /* 抜け殻：元の場所に同じ大きさの点線の枠（Duolingo の語順問題） */
+  .ghost {
+    display: flex; align-items: center;
+    min-height: 56px;
+    padding: var(--space-3) var(--space-4);
+    margin-bottom: var(--lip);
+    border: var(--border) dashed var(--color-line);
+    border-radius: var(--radius-tile);
+    background: var(--color-bg-sunken);
+    color: transparent;
+    font-size: var(--fs-choice);
+    line-height: 1.5;
+  }
+  @keyframes badge-pop { from { transform: scale(0.6); } }
+}

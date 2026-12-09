@@ -1,0 +1,27 @@
+@layer components {
+  .page { min-height: 100dvh; display: flex; flex-direction: column; }
+  .header, .main, .footer { width: 100%; max-width: calc(var(--content-max) + 2 * var(--space-4)); margin: 0 auto; padding-left: var(--space-4); padding-right: var(--space-4); }
+  .header { height: var(--topbar-h); display: flex; align-items: center; margin-top: env(safe-area-inset-top); }
+  .main { flex: 1; padding-top: var(--space-4); padding-bottom: var(--space-10); }
+  .center { display: grid; justify-items: center; text-align: center; gap: var(--space-3); padding-top: var(--space-12); }
+  .block { display: grid; gap: var(--space-3); justify-items: start; }
+  .icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--color-bg-sunken); color: var(--color-text); }
+  .icon[data-tone="stop"] { background: var(--color-stop-wash); color: var(--color-stop-text); }
+  .icon svg { width: 28px; height: 28px; }
+  .title { font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-bold); text-wrap: balance; font-feature-settings: "palt"; }
+  .body { max-width: 32em; line-height: 1.75; color: var(--color-text); }
+  .body code { font-size: 0.9em; padding: 1px 6px; border-radius: 6px; background: var(--color-bg-sunken); }
+  .detail { font-size: var(--fs-small); color: var(--color-text-muted); margin-bottom: var(--space-2); }
+  .issues { display: grid; gap: var(--space-2); width: 100%; margin: var(--space-2) 0 var(--space-4); counter-reset: n; }
+  .issue { display: grid; gap: 2px; padding: var(--space-3) var(--space-4); border-left: 3px solid var(--color-stop); background: var(--color-bg-sunken); border-radius: 0 var(--radius-control) var(--radius-control) 0; font-size: var(--fs-small); line-height: 1.7; }
+  .where { font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .footer { padding-top: var(--space-4); padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom)); font-size: var(--fs-micro); color: var(--color-text-muted); }
+  /* 起動表示と同じ配置（index.html の .boot と数値を揃える） */
+  .splash { position: fixed; inset: 0; display: grid; place-items: center; background: var(--color-bg); }
+  .splashC { position: relative; display: grid; justify-items: center; gap: 20px; transform: translateY(-4%); }
+  .splashC svg { display: block; }
+  .splashName { font-weight: var(--fw-bold); font-size: 24px; letter-spacing: 0.06em; font-feature-settings: "palt"; line-height: 1.2; }
+  .splashNote { position: absolute; top: 100%; left: 50%; translate: -50% 0; white-space: nowrap; margin-top: var(--space-4); font-size: var(--fs-small); color: var(--color-text-muted); animation: note-in var(--dur-fade) var(--ease-out) both; }
+  .splashFoot { position: fixed; left: 0; right: 0; bottom: calc(6vh + env(safe-area-inset-bottom)); text-align: center; font-size: var(--fs-micro); color: var(--color-text-muted); letter-spacing: 0.04em; }
+  @keyframes note-in { from { opacity: 0; } }
+}

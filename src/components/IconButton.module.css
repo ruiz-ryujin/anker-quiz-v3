@@ -1,0 +1,12 @@
+@layer components {
+  .btn {
+    flex: none; display: grid; place-items: center;
+    width: 44px; height: 44px;
+    border-radius: var(--radius-control);
+    color: var(--color-text-muted);
+    transition: background-color var(--dur-fade) var(--ease-out);
+  }
+  .btn svg { width: 22px; height: 22px; }
+  .btn:active { background: var(--color-bg-sunken); }
+  @media (hover: hover) { .btn:hover { background: var(--color-bg-sunken); color: var(--color-text); } }
+}

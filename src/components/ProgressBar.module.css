@@ -1,0 +1,65 @@
+@layer components {
+  .track {
+    position: relative;
+    height: 12px;
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-sunken);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    overflow: hidden;
+    flex: 1;
+  }
+  .fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    min-width: 12px;
+    background: var(--color-primary);
+    border-radius: var(--radius-pill);
+    transition: width var(--dur-base) var(--ease-spring);
+  }
+  /* 塗りの上端のハイライト（Duolingo の進捗バーの光の帯）。動かない */
+  .fill::after {
+    content: "";
+    position: absolute;
+    left: 6px; right: 6px; top: 3px;
+    height: 3px;
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.4);
+  }
+  /* ホームの青い面の上：白い塗り＋半透明の溝 */
+  .track[data-tone="onHero"] { background: var(--color-hero-track); box-shadow: none; }
+  .track[data-tone="onHero"] .fill { background: var(--color-hero-btn); }
+  .track[data-tone="onHero"] .fill::after { background: rgb(255 255 255 / 0); }
+
+  /* 電池の形の進捗（出題の上端）。外枠＝強い線、セル＝青。新しく満ちたセルだけ下から充電される */
+  .battery { flex: 1; min-width: 0; display: flex; align-items: center; }
+  .bBody {
+    position: relative;
+    flex: 1; min-width: 0;
+    height: 22px;
+    padding: 3px;
+    border: 2px solid var(--color-line-strong);
+    border-radius: 8px;
+    transition: border-color var(--dur-base) var(--ease-out);
+  }
+  .bBody[data-cells] { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; }
+  .bTip {
+    flex: none; width: 4px; height: 9px; margin-left: 2px;
+    border-radius: 0 3px 3px 0;
+    background: var(--color-line-strong);
+    transition: background-color var(--dur-base) var(--ease-out);
+  }
+  .bCell { border-radius: 3px; background: var(--color-bg-sunken); transform-origin: left center; }
+  .bCell[data-on] { background: var(--color-primary); }
+  .bCell[data-new] { animation: cell-charge var(--dur-base) var(--ease-spring) both; }
+  .bFill {
+    position: absolute; left: 3px; top: 3px; bottom: 3px;
+    max-width: calc(100% - 6px);
+    border-radius: 3px;
+    background: var(--color-primary);
+    transition: width var(--dur-base) var(--ease-spring);
+  }
+  .battery[data-full] .bBody { border-color: var(--color-primary); }
+  .battery[data-full] .bTip { background: var(--color-primary); }
+  @keyframes cell-charge { from { transform: scaleX(0.2); opacity: 0.4; } }
+  @media (prefers-reduced-motion: reduce) { .bCell[data-new] { animation: none; } }
+}

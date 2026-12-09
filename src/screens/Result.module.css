@@ -1,0 +1,42 @@
+@layer components {
+  .hero { display: grid; justify-items: center; text-align: center; gap: var(--space-1); padding: var(--space-6) 0 var(--space-8); }
+  .kicker { font-size: var(--fs-body); font-weight: var(--fw-bold); color: var(--color-text-muted); }
+  .big { font-size: 4rem; line-height: 1; font-weight: var(--fw-num); letter-spacing: -0.02em; }
+  .unit { font-size: var(--fs-display); font-weight: var(--fw-bold); margin-left: var(--space-1); letter-spacing: 0; }
+  .allMark {
+    display: grid; place-items: center;
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--color-go); color: var(--color-on-go);
+    animation: all-pop var(--dur-pop) var(--ease-pop) both;
+    margin-bottom: var(--space-2);
+  }
+  .allMark svg { width: 34px; height: 34px; }
+  .allTitle { font-size: var(--fs-display); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
+  .sub { margin-top: var(--space-2); font-size: var(--fs-small); color: var(--color-text-muted); }
+  .sub b { color: var(--color-text); font-size: var(--fs-body); }
+
+  .section { display: grid; gap: var(--space-3); padding-top: var(--space-6); border-top: 1px solid var(--color-line); margin-top: var(--space-2); margin-bottom: var(--space-6); }
+  .h3 { font-size: var(--fs-body); font-weight: var(--fw-bold); }
+  .fields { display: grid; gap: var(--space-2); }
+  .fieldRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 40px; }
+  .fieldText { display: grid; gap: 2px; min-width: 0; }
+  .fieldName { font-weight: var(--fw-bold); }
+  .fieldSub { display: flex; flex-wrap: wrap; column-gap: var(--space-3); font-size: var(--fs-small); color: var(--color-text-muted); line-height: 1.5; }
+  .chunk { white-space: nowrap; }
+  .fieldSub b { color: var(--color-text); font-weight: var(--fw-bold); }
+  .delta { flex: none; display: inline-flex; align-items: center; gap: var(--space-2); }
+  .arrow { width: 16px; height: 16px; color: var(--color-text-muted); }
+  .hint { font-size: var(--fs-micro); color: var(--color-text-muted); }
+
+  .list { display: grid; gap: var(--space-4); }
+  .item { display: flex; gap: var(--space-3); align-items: flex-start; }
+  .itemMark { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-top: 3px; border-radius: 50%; background: var(--color-stop); color: var(--color-on-stop); }
+  .itemMark svg { width: 14px; height: 14px; }
+  .itemText { display: grid; gap: var(--space-1); min-width: 0; }
+  .ask { font-weight: var(--fw-bold); line-height: 1.6; }
+  .answer { font-size: var(--fs-small); line-height: 1.7; }
+  .answerLabel { display: inline-block; margin-right: var(--space-2); padding: 0 6px; border-radius: 6px; background: var(--color-go-wash); color: var(--color-go-text); font-weight: var(--fw-bold); font-size: var(--fs-micro); line-height: 1.8; }
+  @keyframes all-pop { from { transform: scale(0.5); opacity: 0; } 30% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .allMark { animation: none; } }
+  .answerItem { display: inline-block; max-width: 100%; margin-right: 0.25em; }
+}

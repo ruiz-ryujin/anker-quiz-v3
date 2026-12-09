@@ -1,0 +1,22 @@
+@layer components {
+  .battery { display: inline-flex; align-items: center; flex: none; }
+  .body {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    padding: 2px;
+    border: 2px solid var(--color-line-strong);
+    border-radius: 6px;
+  }
+  .tip { width: 3px; height: 40%; min-height: 6px; background: var(--color-line-strong); border-radius: 0 2px 2px 0; margin-left: 1px; }
+  .cell { border-radius: 2px; background: transparent; }
+  .cell[data-on] { background: var(--color-primary); }
+  /* 増えたセルは左から伸びて満ちる（出題の上端の電池と同じ動き。バネ 280ms） */
+  .cell[data-charge] { transform-origin: left center; animation: b-charge var(--dur-base) var(--ease-spring) both; }
+  @keyframes b-charge { from { transform: scaleX(0); opacity: 0.3; } }
+  @media (prefers-reduced-motion: reduce) { .cell[data-charge] { animation: none; } }
+  .sm .body { width: 28px; height: 16px; gap: 1.5px; padding: 1.5px; border-width: 1.5px; border-radius: 4px; }
+  .md .body { width: 36px; height: 20px; }
+  .lg .body { width: 56px; height: 30px; gap: 3px; padding: 3px; border-radius: 8px; }
+  .lg .tip { width: 4px; }
+}

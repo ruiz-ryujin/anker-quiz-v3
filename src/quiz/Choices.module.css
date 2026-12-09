@@ -1,0 +1,117 @@
+@layer components {
+  .list { display: grid; gap: var(--space-2); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  @media (min-width: 720px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+  /* タイル：白地＋2px 線＋下 4px の唇（r2-06 §1-1）。押すと沈む */
+  .tile {
+    --edge: var(--color-line);
+    --lip-color: var(--color-line);
+    --wash: var(--color-bg-raised);
+    --badge-bg: transparent;
+    --badge-fg: var(--color-text-muted);
+    --badge-edge: var(--color-line);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: 56px;
+    padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+    margin-bottom: var(--lip);
+    border: var(--border) solid var(--edge);
+    border-radius: var(--radius-tile);
+    background: var(--wash);
+    box-shadow: 0 var(--lip) 0 var(--lip-color);
+    color: var(--color-text);
+    font-size: var(--fs-choice);
+    line-height: 1.5;
+    text-align: left;
+    transition:
+      transform var(--dur-fast) var(--ease-spring-fast),
+      box-shadow var(--dur-fast) var(--ease-spring-fast),
+      border-color var(--dur-fade) var(--ease-out),
+      background-color var(--dur-fade) var(--ease-out),
+      color var(--dur-fade) var(--ease-out);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .tile:active:not([aria-disabled]) {
+    transform: translateY(var(--lip));
+    box-shadow: 0 0 0 var(--lip-color);
+    transition-duration: 0ms;
+  }
+  @media (hover: hover) {
+    .tile:hover:not([aria-disabled]):not([data-state="selected"]) { --wash: var(--color-bg-sunken); }
+  }
+  .tile[aria-disabled] { cursor: default; }
+
+  .text { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+
+  .badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-pill);
+    border: var(--border) solid var(--badge-edge);
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-bold);
+    transition: background-color var(--dur-fade) var(--ease-out), border-color var(--dur-fade) var(--ease-out), color var(--dur-fade) var(--ease-out);
+  }
+  .badge[data-shape="square"] { border-radius: 8px; }
+  .badge svg { width: 18px; height: 18px; }
+
+  .tile[data-state="selected"] {
+    --edge: var(--color-primary-strong);
+    --lip-color: var(--color-primary-strong);
+    --wash: var(--color-primary-wash);
+    --badge-bg: var(--color-primary);
+    --badge-edge: var(--color-primary-strong);
+    --badge-fg: var(--color-on-primary);
+  }
+  .tile[data-state="correct"] {
+    --edge: var(--color-go);
+    --lip-color: var(--color-go);
+    --wash: var(--color-go-wash);
+    --badge-bg: var(--color-go);
+    --badge-edge: var(--color-go);
+    --badge-fg: var(--color-on-go);
+  }
+  .tile[data-state="correct"] .badge { animation: badge-pop var(--dur-pop) var(--ease-pop) both; }
+  .tile[data-state="wrong"] {
+    --edge: var(--color-stop);
+    --lip-color: var(--color-stop);
+    --wash: var(--color-stop-wash);
+    --badge-bg: var(--color-stop);
+    --badge-edge: var(--color-stop);
+    --badge-fg: var(--color-on-stop);
+  }
+  .tile[data-state="missed"] {
+    --edge: var(--color-go);
+    --lip-color: var(--color-line);
+    --badge-edge: var(--color-go);
+    --badge-fg: var(--color-go-text);
+    border-style: dashed;
+  }
+  .tile[data-state="dim"] { color: var(--color-text-muted); --badge-fg: var(--color-text-muted); }
+
+  /* 写真タイル：縦積み。番号は左上 */
+  .photoTile {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-2) var(--space-3);
+  }
+  .photoTile .badge { position: absolute; top: var(--space-2); left: var(--space-2); z-index: 1; width: 28px; height: 28px; background: var(--badge-bg, transparent); }
+  .photoTile[data-state="idle"] .badge,
+  .photoTile[data-state="dim"] .badge { background: var(--color-bg-raised); }
+  .photoTile > span:nth-child(2) { border-radius: 12px; }
+  .photoName { padding: 0 var(--space-1); text-align: left; }
+
+  @keyframes badge-pop { from { transform: scale(0.6); } }
+}
