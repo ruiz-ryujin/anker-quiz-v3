@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "meta": {
+    "title": "サンプルデータ（ダミー）",
+    "version": "sample-2026-12-09",
+    "sample": true,
+    "note": "画面の見た目を確かめるためのダミーです。本番の問題は店長が作成し、このファイルを差し替えます。商品写真は見せ方の検証用。"
+  },
+  "categories": [
+    { "id": "knowledge", "name": "商品知識", "description": "特徴・スペック・どんな商品か" },
+    { "id": "service", "name": "お客さん対応", "description": "質問への答え方・すすめ方" },
+    { "id": "usage", "name": "使い方", "description": "アプリ・接続・操作" },
+    { "id": "compare", "name": "比較", "description": "似た商品の違い" }
+  ],
+  "fields": [
+    { "id": "charger", "name": "チャージャー" },
+    { "id": "battery", "name": "バッテリー" },
+    { "id": "audio", "name": "イヤホン・ヘッドホン" },
+    { "id": "speaker", "name": "スピーカー" },
+    { "id": "projector", "name": "Nebula" },
+    { "id": "power", "name": "ポータブル電源" },
+    { "id": "cleaner", "name": "掃除機" },
+    { "id": "camera", "name": "カメラ系" }
+  ],
+  "products": [
+    { "id": "s-511", "name": "Anker 511 Charger (Nano 3, 30W)", "image": "sample-images/511-charger-nano-3-30w.webp", "specs": [{ "label": "出力（商品名より）", "value": "30", "unit": "W" }] },
+    { "id": "s-523", "name": "Anker 523 Charger (Nano 3, 47W)", "image": "sample-images/523-charger-nano-3-47w.webp", "specs": [{ "label": "出力（商品名より）", "value": "47", "unit": "W" }] },
+    { "id": "s-323", "name": "Anker 323 Charger (33W)", "image": "sample-images/323-charger-33w.webp", "specs": [{ "label": "出力（商品名より）", "value": "33", "unit": "W" }] },
+    { "id": "s-100w", "name": "Anker Charger (100W, 3 Ports)", "image": "sample-images/charger-100w-3-ports.webp", "specs": [{ "label": "出力（商品名より）", "value": "100", "unit": "W" }] },
+    { "id": "s-pb10k", "name": "Anker Power Bank (10000mAh, 22.5W)", "image": "sample-images/power-bank-10000mah-22-5w.webp", "specs": [{ "label": "容量（商品名より）", "value": "10,000", "unit": "mAh" }] },
+    { "id": "s-lib5", "name": "Soundcore Liberty 5", "image": "sample-images/soundcore-liberty-5.webp" },
+    { "id": "s-boom3i", "name": "Soundcore Boom 3i", "image": "sample-images/soundcore-boom-3i.webp" },
+    { "id": "s-space1", "name": "Soundcore Space One", "image": "sample-images/soundcore-space-one.webp" }
+  ],
+  "glossary": [
+    { "id": "g-pd", "term": "USB PD", "match": ["USB PD"], "body": "USB Power Delivery の略。USB-C のケーブルで大きな電力をやりとりするための規格。（サンプルの用語説明）" },
+    { "id": "g-usbc", "term": "USB-C", "match": ["USB-C"], "body": "上下の向きがない USB の端子の形。（サンプルの用語説明）" },
+    { "id": "g-mah", "term": "mAh", "match": ["mAh"], "body": "電池の容量の単位（ミリアンペアアワー）。（サンプルの用語説明）" }
+  ],
+  "questions": [
+    {
+      "id": "sample-single-1",
+      "format": "single",
+      "category": "knowledge",
+      "field": "charger",
+      "stem": { "ask": "この充電器の、商品名に書かれている出力は？", "productId": "s-511" },
+      "choices": ["30W", "20W", "47W", "65W"],
+      "answer": 0,
+      "explanation": {
+        "summary": "商品名の括弧の中にある「30W」が出力。",
+        "body": "サンプルの商品名は「シリーズ名（要のスペック）」の形をしています。括弧の中を読むと要点がつかめる、という見せ方の見本です。本番の問題と解説は店長が作成します。"
+      }
+    },
+    {
+      "id": "sample-single-2",
+      "format": "single",
+      "category": "service",
+      "field": "battery",
+      "stem": {
+        "situation": "外出先でスマホを充電したい。カバンに入る大きさのものがいいんだけど、どれを選べばいいか分からなくて。",
+        "speaker": "お客さま",
+        "ask": "最初に確かめることは？"
+      },
+      "choices": [
+        "お使いのスマホの充電端子が USB-C か Lightning か",
+        "お客さまの好きな色",
+        "今日のお天気",
+        "売場にある在庫の全部"
+      ],
+      "answer": 0,
+      "explanation": {
+        "summary": "端子が合わないと使えないので、最初に端子を確かめる。",
+        "body": "これは画面の見本のためのサンプル問題です。お客さまのセリフ（状況）と問いを分けて書くと、セリフは細い文字の引用として、問いは太い文字で表示されます。",
+        "productId": "s-pb10k"
+      }
+    },
+    {
+      "id": "sample-single-3",
+      "format": "single",
+      "category": "knowledge",
+      "field": "charger",
+      "stem": { "ask": "USB PD の説明として正しいのは？" },
+      "choices": [
+        "USB-C のケーブルで大きな電力をやりとりするための規格",
+        "Bluetooth の音質を上げるための規格",
+        "防水性能の等級",
+        "電池の容量の単位"
+      ],
+      "answer": 0,
+      "explanation": {
+        "summary": "USB PD は、USB-C で大きな電力をやりとりするための規格。",
+        "body": "下線の付いた言葉（USB PD など）をタップすると、用語の説明が出ます。用語は glossary に書くと、問題文・選択肢・解説の中で自動的に下線が付きます。"
+      }
+    },
+    {
+      "id": "sample-photo-1",
+      "format": "photo",
+      "category": "knowledge",
+      "field": "charger",
+      "stem": { "ask": "この中で、充電器はどれ？" },
+      "choices": ["s-pb10k", "s-511", "s-lib5", "s-boom3i"],
+      "answer": 1,
+      "explanation": {
+        "summary": "コンセントに挿して使うのが充電器。",
+        "body": "モバイルバッテリーは電気をためて持ち歩く道具、充電器はコンセントから電気を送る道具です。写真つきの選択肢の見本です。"
+      }
+    },
+    {
+      "id": "sample-photo-2",
+      "format": "photo",
+      "category": "compare",
+      "field": "charger",
+      "stem": { "ask": "商品名に書かれている出力が、いちばん大きいのは？" },
+      "choices": ["s-511", "s-523", "s-323", "s-100w"],
+      "answer": 3,
+      "explanation": {
+        "summary": "商品名に「100W」とある Anker Charger (100W, 3 Ports)。",
+        "body": "比較カード（下の表）は、2つの商品の違う行だけを強調して見せる部品の見本です。値は商品名から読み取れるものだけを入れています。"
+      },
+      "compare": {
+        "products": ["s-511", "s-100w"],
+        "rows": [
+          { "label": "出力（商品名より）", "values": ["30", "100"], "unit": "W" },
+          { "label": "種類", "values": ["充電器", "充電器"] }
+        ]
+      }
+    },
+    {
+      "id": "sample-multi-1",
+      "format": "multi",
+      "category": "knowledge",
+      "field": "audio",
+      "stem": { "ask": "耳につけて聞くもの（イヤホン・ヘッドホン）を、すべて選ぶ" },
+      "choices": ["Soundcore Liberty 5", "Soundcore Space One", "Soundcore Boom 3i", "Anker 511 Charger (Nano 3, 30W)"],
+      "answers": [0, 1],
+      "explanation": {
+        "summary": "Liberty 5 はイヤホン、Space One はヘッドホン。",
+        "body": "Boom 3i はスピーカー、511 Charger は充電器です。複数選択の見本です。"
+      }
+    },
+    {
+      "id": "sample-multi-2",
+      "format": "multi",
+      "category": "service",
+      "field": "charger",
+      "stem": {
+        "situation": "新しい充電器がほしいんだけど、何を基準に選べばいいの？",
+        "speaker": "お客さま",
+        "ask": "一緒に確かめることを、すべて選ぶ"
+      },
+      "choices": ["つなぐ機器の端子の形", "必要な出力（W）", "箱の色", "同時に充電したい台数"],
+      "answers": [0, 1, 3],
+      "explanation": {
+        "summary": "端子・出力・台数の3つを確かめる。",
+        "body": "箱の色は選ぶ基準になりません。複数選択で一部だけ当たった時は「一部正解」と表示されます。"
+      }
+    },
+    {
+      "id": "sample-order-1",
+      "format": "order",
+      "category": "compare",
+      "field": "charger",
+      "stem": { "ask": "商品名に書かれている出力が、小さい順に並べる" },
+      "items": [
+        "Anker 511 Charger (Nano 3, 30W)",
+        "Anker 323 Charger (33W)",
+        "Anker 523 Charger (Nano 3, 47W)",
+        "Anker Charger (100W, 3 Ports)"
+      ],
+      "explanation": {
+        "summary": "30W → 33W → 47W → 100W の順。",
+        "body": "並び替えの見本です。項目をタップすると上の解答欄に積まれ、もう一度タップすると元の場所に戻ります。"
+      }
+    },
+    {
+      "id": "sample-order-2",
+      "format": "order",
+      "category": "service",
+      "field": "charger",
+      "stem": { "ask": "並び替え形式の見本：この見本の接客の流れの順に並べる" },
+      "items": ["お客さまの使い方を聞く", "候補を2つに絞って見せる", "違いを1つだけ伝える", "選んでもらう"],
+      "explanation": {
+        "summary": "聞く → 絞る → 違いを伝える → 選んでもらう（見本の順）。",
+        "body": "これは形式を見せるためのダミーの手順です。実際の接客の手順の問題は店長が作成します。"
+      }
+    }
+  ]
+}

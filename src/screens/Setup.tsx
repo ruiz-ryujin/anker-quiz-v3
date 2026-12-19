@@ -4,6 +4,7 @@ import { batteryCells, isMastered, type Progress } from '../lib/progress.ts';
 import { Button } from '../components/Button.tsx';
 import { Battery } from '../components/Battery.tsx';
 import { ScreenFrame } from '../components/ScreenFrame.tsx';
+import { chapterLabel } from './Home.tsx';
 import s from './Setup.module.css';
 
 interface Props {
@@ -15,11 +16,13 @@ interface Props {
 }
 
 /**
- * 種類を選んだ後の1画面で、分野と問題数を決める（現行の3タップ → 1画面、W7）。
+ * 章を選んだ後の1画面（＝章の中）で、分野と問題数を決める（現行の3タップ → 1画面、W7）。
+ * 上に章の進み具合（電池＋覚えた数）。分野に category があれば、その章の分野だけを出す（2026-12-19）。
  * 問題が0問の分野は無効＋理由を表示。問題数は「ある数」までだけ出す。
  */
 export function Setup({ data, progress, categoryId, onBack, onStart }: Props) {
-  const cat = data.categories.find((c) => c.id === categoryId)!;
+  const ci = data.categories.findIndex((c) => c.id === categoryId);
+  const cat = data.categories[ci];
   const inCat = data.questions.filter((q) => q.category === categoryId);
   const [field, setField] = useState<string | undefined>(undefined);
   const pool = field ? inCat.filter((q) => q.field === field) : inCat;
@@ -29,21 +32,31 @@ export function Setup({ data, progress, categoryId, onBack, onStart }: Props) {
   }, [pool.length]);
   const [count, setCount] = useState(10);
   // S6：問題がある分野だけをタイルで出し、0問の分野は1行の注記にまとめる
-  const withQs = data.fields.filter((f) => inCat.some((q) => q.field === f.id));
-  const empty = data.fields.filter((f) => !inCat.some((q) => q.field === f.id));
+  const mine = data.fields.filter((f) => (f.category ?? categoryId) === categoryId);
+  const withQs = mine.filter((f) => inCat.some((q) => q.field === f.id));
+  const empty = mine.filter((f) => !inCat.some((q) => q.field === f.id));
   const chosen = options.find((o) => o.n === count) ?? options[0];
+  const masteredAll = inCat.filter((q) => isMastered(progress.records[q.id])).length;
 
   return (
     <ScreenFrame
-      title={cat.name}
+      title={`${chapterLabel(ci)} ${cat.name}`}
       onBack={onBack}
       backLabel="ホームへ戻る"
       footer={<Button block disabled={pool.length === 0} onClick={() => onStart({ category: categoryId, field, count: chosen.n })}>はじめる（<span className="num">{chosen.n}</span>問）</Button>}
     >
+      <div className={s.chapter}>
+        <span className={s.chText}>
+          <span className={s.chLabel}>{chapterLabel(ci)} ・ <span className="num">{withQs.length}</span>分野 ・ <span className="num">{inCat.length}</span>問</span>
+          <span className={s.chCount}>覚えた <b className="num">{masteredAll}</b> <span className="num">/ {inCat.length}</span> 問</span>
+        </span>
+        <Battery cells={batteryCells(masteredAll, inCat.length)} size="lg" label={`${chapterLabel(ci)}の覚えた度 ${masteredAll} / ${inCat.length} 問`} />
+      </div>
+
       <section className={s.section} aria-labelledby="field-title">
         <h2 id="field-title" className={s.h2}>分野</h2>
         <div className={s.fields} role="radiogroup" aria-labelledby="field-title">
-          <FieldOption label="すべての分野" n={inCat.length} cells={batteryCells(inCat.filter((q) => isMastered(progress.records[q.id])).length, inCat.length)} checked={field === undefined} onSelect={() => setField(undefined)} />
+          <FieldOption label="すべての分野" n={inCat.length} cells={batteryCells(masteredAll, inCat.length)} checked={field === undefined} onSelect={() => setField(undefined)} />
           {withQs.map((f) => {
             const qs = inCat.filter((q) => q.field === f.id);
             const m = qs.filter((q) => isMastered(progress.records[q.id])).length;

@@ -4,7 +4,7 @@
  *
  * 用語：
  *  - format（形式）  … single=1つ選ぶ／photo=写真つきの商品から1つ選ぶ／multi=複数選ぶ／order=並び替え
- *  - category（種類）… 商品知識・お客さん対応・使い方・比較 など（データ側で定義）
+ *  - category（章）  … 第1章 基本・店舗運営／第2章 商品知識 など。並び順がそのまま「第N章」になる（2026-12-19〜）
  *  - field（分野）    … チャージャー・バッテリー など（データ側で定義）
  */
 
@@ -33,9 +33,10 @@ export interface DatasetMeta {
   note?: string;
 }
 
+/** 章。categories の並び順で「第1章」「第2章」…と表示する。問題が0問の章はホームで「準備中」になる */
 export interface Category {
   id: string;
-  /** 例「商品知識」 */
+  /** 例「基本・店舗運営」（「第1章」は付けない。画面が付ける） */
   name: string;
   /** ホームに出す短い説明（任意） */
   description?: string;
@@ -43,8 +44,10 @@ export interface Category {
 
 export interface Field {
   id: string;
-  /** 例「チャージャー」 */
+  /** 例「接客英語」 */
   name: string;
+  /** どの章の分野か（任意）。書くと、その章の設定画面だけに出る（「まだ問題がない分野」の注記も章ごとになる） */
+  category?: string;
 }
 
 export interface Product {

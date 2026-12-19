@@ -22,8 +22,8 @@
   }
   .sampleNote svg { flex: none; width: 18px; height: 18px; margin-top: 2px; }
 
+  /* スマホは DOM の順（主役 → 章 → 復習した方がいい分野 → 問題ごとの復習）。PC は下の @media で2列に組み替える */
   .columns { display: grid; gap: var(--space-8); }
-  .colMain { display: grid; gap: var(--space-8); align-content: start; }
 
   /* 主役の1枚：青い面に白（白×青の主役）。影は使わない。押せるのは中の白いボタンだけ */
   .hero {
@@ -45,7 +45,7 @@
   .section { display: grid; gap: var(--space-2); }
   .h2 { font-size: var(--fs-body); font-weight: var(--fw-bold); line-height: 1.5; }
 
-  .row, .cat {
+  .row, .chapter {
     display: flex; align-items: center; gap: var(--space-3);
     width: 100%;
     min-height: 64px;
@@ -59,10 +59,10 @@
     transition: transform var(--dur-fast) var(--ease-spring-fast), box-shadow var(--dur-fast) var(--ease-spring-fast), background-color var(--dur-fade) var(--ease-out);
     touch-action: manipulation;
   }
-  .row:active:not(:disabled), .cat:active:not(:disabled) { transform: translateY(var(--lip)); box-shadow: 0 0 0 var(--color-line); transition-duration: 0ms; }
-  @media (hover: hover) { .row:hover:not(:disabled), .cat:hover:not(:disabled) { background: var(--color-bg-sunken); } }
-  .row:disabled, .cat:disabled { box-shadow: none; border-style: dashed; cursor: default; }
-  .row:disabled .rowTitle, .cat:disabled .catName { color: var(--color-text-muted); }
+  .row:active:not(:disabled), .chapter:active:not([data-soon]) { transform: translateY(var(--lip)); box-shadow: 0 0 0 var(--color-line); transition-duration: 0ms; }
+  @media (hover: hover) { .row:hover:not(:disabled), .chapter:hover:not([data-soon]) { background: var(--color-bg-sunken); } }
+  .row:disabled { box-shadow: none; border-style: dashed; cursor: default; }
+  .row:disabled .rowTitle { color: var(--color-text-muted); }
   .rowIcon {
     flex: none; display: grid; place-items: center;
     width: 40px; height: 40px; border-radius: 12px;
@@ -86,11 +86,42 @@
 
   .catHead { display: flex; align-items: baseline; justify-content: space-between; }
 
-  .colSide { display: grid; gap: var(--space-2); align-content: start; }
+  .chapters { display: grid; gap: var(--space-2); align-content: start; }
   .legend { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--fs-micro); color: var(--color-text-muted); }
-  .cats { display: grid; gap: var(--space-2); }
+  .cats { display: grid; gap: var(--space-3); }
   .catMeta { flex: none; display: grid; justify-items: end; gap: var(--space-1); }
   .catCount { font-size: var(--fs-micro); color: var(--color-text-muted); font-weight: var(--fw-bold); }
+
+  /* ---------- 章（2026-12-19）：番号のタイル＋章の名前＋電池。押した感触は既存の行と同じ唇 ---------- */
+  .chapter { min-height: 92px; padding: var(--space-4) var(--space-2) var(--space-4) var(--space-3); }
+  .chNum {
+    flex: none; display: grid; place-items: center;
+    width: 48px; height: 52px;
+    margin-bottom: var(--lip);
+    border-radius: 14px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    box-shadow: 0 var(--lip) 0 var(--color-primary-lip);
+    font-size: 1.5rem; font-weight: var(--fw-num); line-height: 1;
+  }
+  .chLabel { font-size: var(--fs-micro); font-weight: var(--fw-bold); color: var(--color-primary-text); letter-spacing: 0.02em; }
+  .chapter .catName { font-size: 1.125rem; }
+  .chapter .catSub { text-wrap: pretty; }
+
+  /* 準備中：点線＝「まだ無い」（サンプル注記・設定の注記と同じ記号）。押すと知らせるだけなので、唇（押せる影）を付けない */
+  .chapter[data-soon] { border-style: dashed; border-color: var(--color-line-strong); box-shadow: none; background: transparent; cursor: default; }
+  .chapter[data-soon] .chNum { background: transparent; color: var(--color-text-muted); border: var(--border) dashed var(--color-line-strong); box-shadow: none; }
+  .chapter[data-soon] .chLabel, .chapter[data-soon] .catName { color: var(--color-text-muted); }
+  .soonTag {
+    flex: none; display: inline-flex; align-items: center; gap: var(--space-1);
+    margin-right: var(--space-2);
+    padding: 3px var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-sunken);
+    font-size: var(--fs-micro); font-weight: var(--fw-bold);
+    color: var(--color-text-muted);
+  }
+  .soonTag svg { width: 14px; height: 14px; }
 
   .footer {
     padding-top: var(--space-6);
@@ -131,7 +162,17 @@
 
   @media (min-width: 960px) {
     .headerInner, .main, .footer { max-width: 1040px; padding-left: var(--space-8); padding-right: var(--space-8); }
-    .columns { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+    /* 左列：主役・復習した方がいい分野・問題ごとの復習／右列：章。章の列が長い時の余りは最後の行（1fr）が吸う */
+    .columns {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas: "hero chapters" "advice chapters" "review chapters";
+      gap: var(--space-8) var(--space-12); align-items: start;
+    }
+    .hero { grid-area: hero; }
+    .chapters { grid-area: chapters; }
+    .advice { grid-area: advice; }
+    .review { grid-area: review; }
     .hero { padding: var(--space-8) var(--space-6) var(--space-6); }
     .heroTitle { font-size: 1.75rem; }
   }

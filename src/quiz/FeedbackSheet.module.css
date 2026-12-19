@@ -100,7 +100,8 @@
 
   .summary { font-size: var(--fs-body); font-weight: var(--fw-regular); line-height: 1.65; text-wrap: pretty; }
   .more { display: grid; gap: var(--space-3); }
-  .body { font-size: var(--fs-body); line-height: var(--lh-body); text-wrap: pretty; }
+  /* 改行はそのまま出す（計算の解説で途中の式を1行ずつ書く。研修クイズ報告書 §4-5-2） */
+  .body { font-size: var(--fs-body); line-height: var(--lh-body); text-wrap: pretty; white-space: pre-line; }
   .exProduct { display: flex; align-items: center; gap: var(--space-3); }
   /* 要約の文末に続く小さな文字ボタン（行を増やさない）。当たり判定は ::after で上下に広げて 44px */
   .expand {

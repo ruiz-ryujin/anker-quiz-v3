@@ -11,7 +11,7 @@ import { navigate, type NavDir } from './lib/nav.ts';
 import { finishBoot } from './lib/boot.ts';
 import { GlossaryProvider } from './components/Glossary.tsx';
 import { Toast, type ToastMsg } from './components/Toast.tsx';
-import { Home } from './screens/Home.tsx';
+import { chapterLabel, Home } from './screens/Home.tsx';
 import { Setup } from './screens/Setup.tsx';
 import { Result } from './screens/Result.tsx';
 import { Review } from './screens/Review.tsx';
@@ -125,7 +125,7 @@ function Ready({ data }: { data: Dataset }) {
       const qids = shuffle(pool.map((q) => q.id)).slice(0, o.count);
       const title = o.category
         ? `${idx.categories.get(o.category)?.name}／${o.field ? idx.fields.get(o.field)?.name : 'すべての分野'}`
-        : 'すべての種類から';
+        : 'すべての章から';
       start(qids, title, { kind: 'set', ...o });
     },
     [data, idx, start],
@@ -191,21 +191,7 @@ function Ready({ data }: { data: Dataset }) {
   let view: React.ReactNode = null;
   switch (screen.name) {
     case 'home':
-      view = (
-        <Home
-          data={data}
-          idx={idx}
-          progress={progress}
-          now={now}
-          onContinue={() => go({ name: 'quiz' })}
-          onQuickStart={() => startSet({ count: 10 })}
-          onOpenCategory={(category) => go({ name: 'setup', category })}
-          onOpenReview={() => go({ name: 'review' })}
-          advice={advice}
-          historySource={history.source}
-          onReviewField={startFieldReview}
-        />
-      );
+      view = null; // 下の共通の Home（不明な画面の時もホームに戻す）
       break;
     case 'setup':
       view = <Setup data={data} progress={progress} categoryId={screen.category} onBack={() => go({ name: 'home' })} onStart={startSet} />;
@@ -253,7 +239,27 @@ function Ready({ data }: { data: Dataset }) {
       ) : null;
       break;
   }
-  if (!view) view = <Home data={data} idx={idx} progress={progress} now={now} onContinue={() => go({ name: 'quiz' })} onQuickStart={() => startSet({ count: 10 })} onOpenCategory={(category) => go({ name: 'setup', category })} onOpenReview={() => go({ name: 'review' })} advice={advice} historySource={history.source} onReviewField={startFieldReview} />;
+  if (!view) {
+    view = (
+      <Home
+        data={data}
+        idx={idx}
+        progress={progress}
+        now={now}
+        onContinue={() => go({ name: 'quiz' })}
+        onQuickStart={(category) => startSet({ category, count: 10 })}
+        onOpenCategory={(category) => go({ name: 'setup', category })}
+        onSoonCategory={(category) => {
+          const i = data.categories.findIndex((c) => c.id === category);
+          say(`${chapterLabel(i)}「${data.categories[i]?.name}」は準備中です。資料が届いたら問題を追加します`);
+        }}
+        onOpenReview={() => go({ name: 'review' })}
+        advice={advice}
+        historySource={history.source}
+        onReviewField={startFieldReview}
+      />
+    );
+  }
 
   return (
     <GlossaryProvider terms={data.glossary}>

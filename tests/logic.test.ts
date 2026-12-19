@@ -9,7 +9,9 @@ import sampleHistory from '../public/data/sample-history.json';
 import { validateDataset } from '../src/lib/validate.ts';
 import type { Question } from '../src/lib/types.ts';
 
-const data = JSON.parse(readFileSync(new URL('../public/data/questions.json', import.meta.url), 'utf8'));
+// 採点のテストは全形式（写真・並び替え含む）がそろった旧サンプル（商品のダミー）で行う。公開データは第1章のダミー（2026-12-19〜）
+const data = JSON.parse(readFileSync(new URL('./fixtures/product-sample.json', import.meta.url), 'utf8'));
+const pub = JSON.parse(readFileSync(new URL('../public/data/questions.json', import.meta.url), 'utf8'));
 const q = (id: string) => data.questions.find((x: Question) => x.id === id) as Question;
 
 describe('grade', () => {
@@ -80,10 +82,26 @@ describe('progress', () => {
 });
 
 describe('validate', () => {
-  it('サンプルデータは通る', () => {
-    const r = validateDataset(data);
-    if (!r.ok) console.log(r.issues);
-    expect(r.ok).toBe(true);
+  it('サンプルデータは通る（公開用・テスト用とも）', () => {
+    for (const d of [pub, data]) {
+      const r = validateDataset(d);
+      if (!r.ok) console.log(r.issues);
+      expect(r.ok).toBe(true);
+    }
+  });
+  it('公開データは第1章42問（7分野・最低5問）＋第2章は準備中（0問）。本番の問題を入れていない', () => {
+    expect(pub.meta.sample).toBe(true);
+    expect(pub.questions.length).toBe(42);
+    const per = Object.fromEntries(pub.fields.map((f: { id: string }) => [f.id, pub.questions.filter((q: Question) => q.field === f.id).length]));
+    expect(Object.values(per)).toEqual([5, 5, 5, 5, 8, 9, 5]);
+    expect(pub.questions.filter((q: Question) => q.category === 'products').length).toBe(0);
+    expect(pub.questions.every((q: Question) => q.id.startsWith('sample-') && q.stem.ask.includes('サンプル'))).toBe(true);
+  });
+  it('分野の章（category）が categories に無いとエラー', () => {
+    const bad = structuredClone(pub);
+    bad.fields[0].category = 'nope';
+    const r = validateDataset(bad);
+    expect(r.ok ? [] : r.issues.map((i) => i.where)).toContain('fields[0] (id: philosophy) › category');
   });
   it('壊れたデータは場所つきで日本語のエラー', () => {
     const bad = structuredClone(data);
@@ -152,9 +170,9 @@ describe('復習した方がいい分野（分野別の正答率）', () => {
     expect(parseHistory({ schema: 1, answers: [{ qid: 1 }, { qid: 'a', field: 'a', verdict: 'correct', at: 'x' }] })?.answers.length).toBe(0);
   });
   it('サンプル履歴の正答率（ホームに出る値）', () => {
-    const a = adviseReview(fieldStats(parseHistory(sampleHistory)!.answers, data));
+    const a = adviseReview(fieldStats(parseHistory(sampleHistory)!.answers, pub));
     expect(a.kind).toBe('review');
-    if (a.kind === 'review') expect(a.weak.map((f) => `${f.field}:${Math.round(f.rate * 100)}`)).toEqual(['battery:33', 'audio:57']);
+    if (a.kind === 'review') expect(a.weak.map((f) => `${f.field}:${Math.round(f.rate * 100)}`)).toEqual(['numbers:40', 'compliance:60']);
   });
 });
 

@@ -49,6 +49,9 @@ export function validateDataset(input: unknown): { ok: true; data: Dataset; issu
   const cats = ids(d.categories, 'categories');
   const fields = ids(d.fields, 'fields');
   const prods = ids(d.products, 'products');
+  if (Array.isArray(d.fields)) d.fields.forEach((f, i) => {
+    if (isObj(f) && f.category !== undefined && !cats.has(String(f.category))) add(`fields[${i}] (id: ${String(f.id)}) › category`, `章「${String(f.category)}」が categories にありません。`);
+  });
   if (Array.isArray(d.products)) {
     d.products.forEach((p, i) => {
       if (!isObj(p)) return;
@@ -88,7 +91,7 @@ export function validateDataset(input: unknown): { ok: true; data: Dataset; issu
         if (!sample && q.id.startsWith('sample-')) add(w, '本番データに "sample-" で始まる id があります。サンプルを消し忘れていませんか。');
       }
       if (!FORMATS.includes(String(q.format))) add(w + ' › format', `形式（format）は ${FORMATS.join(' / ')} のどれかです。`);
-      if (!isStr(q.category) || !cats.has(q.category)) add(w + ' › category', `種類「${String(q.category)}」が categories にありません。`);
+      if (!isStr(q.category) || !cats.has(q.category)) add(w + ' › category', `章「${String(q.category)}」が categories にありません。`);
       if (!isStr(q.field) || !fields.has(q.field)) add(w + ' › field', `分野「${String(q.field)}」が fields にありません。`);
       const stem = q.stem;
       if (!isObj(stem) || !isStr(stem.ask)) add(w + ' › stem.ask', '問い（stem.ask）が空です。');
